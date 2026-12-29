@@ -41,38 +41,32 @@ limitations under the License.
 
 <!-- /.intro -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/blas-ext-base-ndarray-clogspace
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
-To use in Observable,
-
 ```javascript
-clogspace = require( 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-clogspace@umd/browser.js' )
-```
-
-To vendor stdlib functionality and avoid installing dependency trees for Node.js, you can use the UMD server build:
-
-```javascript
-var clogspace = require( 'path/to/vendor/umd/blas-ext-base-ndarray-clogspace/index.js' )
-```
-
-To include the bundle in a webpage,
-
-```html
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-clogspace@umd/browser.js"></script>
-```
-
-If no recognized module system is present, access bundle contents via the global scope:
-
-```html
-<script type="text/javascript">
-(function () {
-    window.clogspace;
-})();
-</script>
+var clogspace = require( '@stdlib/blas-ext-base-ndarray-clogspace' );
 ```
 
 #### clogspace( arrays )
@@ -83,26 +77,16 @@ Fills a one-dimensional single-precision complex floating-point ndarray with log
 
 ```javascript
 var Complex64Vector = require( '@stdlib/ndarray-vector-complex64' );
-var Complex64 = require( '@stdlib/complex-float32-ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
+var Complex64Tensor0D = require( '@stdlib/ndarray-tensor0d-complex64' );
+var BooleanTensor0D = require( '@stdlib/ndarray-tensor0d-bool' );
 
 var x = new Complex64Vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] );
 
-var base = scalar2ndarray( 10.0, {
-    'dtype': 'float32'
-});
-
-var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-    'dtype': 'complex64'
-});
-
-var stp = scalar2ndarray( new Complex64( 3.0, 0.0 ), {
-    'dtype': 'complex64'
-});
-
-var endpoint = scalar2ndarray( true, {
-    'dtype': 'bool'
-});
+var base = new Float32Tensor0D( 10.0 );
+var strt = new Complex64Tensor0D( 0.0, 0.0 );
+var stp = new Complex64Tensor0D( 3.0, 0.0 );
+var endpoint = new BooleanTensor0D( true );
 
 var out = clogspace( [ x, base, strt, stp, endpoint ] );
 // returns <ndarray>[ <Complex64>[ 1.0, 0.0 ], <Complex64>[ 10.0, 0.0 ], <Complex64>[ 100.0, 0.0 ], <Complex64>[ 1000.0, 0.0 ] ]
@@ -140,26 +124,16 @@ The function has the following parameters:
 
     ```javascript
     var Complex64Vector = require( '@stdlib/ndarray-vector-complex64' );
-    var Complex64 = require( '@stdlib/complex-float32-ctor' );
-    var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+    var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
+    var Complex64Tensor0D = require( '@stdlib/ndarray-tensor0d-complex64' );
+    var BooleanTensor0D = require( '@stdlib/ndarray-tensor0d-bool' );
 
     var x = new Complex64Vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] );
 
-    var base = scalar2ndarray( 10.0, {
-        'dtype': 'float32'
-    });
-
-    var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-        'dtype': 'complex64'
-    });
-
-    var stp = scalar2ndarray( new Complex64( 1.0, 0.0 ), {
-        'dtype': 'complex64'
-    });
-
-    var endpoint = scalar2ndarray( true, {
-        'dtype': 'bool'
-    });
+    var base = new Float32Tensor0D( 10.0 );
+    var strt = new Complex64Tensor0D( 0.0, 0.0 );
+    var stp = new Complex64Tensor0D( 1.0, 0.0 );
+    var endpoint = new BooleanTensor0D( true );
 
     clogspace( [ x, base, strt, stp, endpoint ] );
 
@@ -185,49 +159,32 @@ The function has the following parameters:
 
 <!-- eslint no-undef: "error" -->
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<body>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-vector-complex64@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/complex-float32-ctor@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-from-scalar@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-ndarraylike2scalar@umd/browser.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-clogspace@umd/browser.js"></script>
-<script type="text/javascript">
-(function () {
+```javascript
+var Complex64Vector = require( '@stdlib/ndarray-vector-complex64' );
+var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
+var Complex64Tensor0D = require( '@stdlib/ndarray-tensor0d-complex64' );
+var BooleanTensor0D = require( '@stdlib/ndarray-tensor0d-bool' );
+var ndarray2array = require( '@stdlib/ndarray-to-array' );
+var ndarraylike2scalar = require( '@stdlib/ndarray-ndarraylike2scalar' );
+var clogspace = require( '@stdlib/blas-ext-base-ndarray-clogspace' );
 
 var x = new Complex64Vector( 10 );
 console.log( ndarray2array( x ) );
 
-var base = scalar2ndarray( 10.0, {
-    'dtype': 'float32'
-});
+var base = new Float32Tensor0D( 10.0 );
 console.log( 'Base: %d', ndarraylike2scalar( base ) );
 
-var strt = scalar2ndarray( new Complex64( 0.0, 0.0 ), {
-    'dtype': 'complex64'
-});
+var strt = new Complex64Tensor0D( 0.0, 0.0 );
 console.log( 'Start: %s', ndarraylike2scalar( strt ) );
 
-var stp = scalar2ndarray( new Complex64( 9.0, 1.0 ), {
-    'dtype': 'complex64'
-});
+var stp = new Complex64Tensor0D( 9.0, 1.0 );
 console.log( 'Stop: %s', ndarraylike2scalar( stp ) );
 
-var endpoint = scalar2ndarray( true, {
-    'dtype': 'bool'
-});
+var endpoint = new BooleanTensor0D( true );
 console.log( 'Endpoint: %s', ndarraylike2scalar( endpoint ) );
 
 clogspace( [ x, base, strt, stp, endpoint ] );
 console.log( ndarray2array( x ) );
-
-})();
-</script>
-</body>
-</html>
 ```
 
 </section>
